@@ -1,853 +1,1458 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aula 1.1 — O Percurso da Internet até à Sua Casa</title>
+<title>Segurança no Router de Casa — Curso Completo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --primary: #1a3a5c;
-    --secondary: #00838f;
-    --accent-blue: #e1f5fe;
-    --accent-orange: #fff3e0;
-    --accent-green: #e8f5e9;
-    --ont-green: #2e7d32;
-    --text-dark: #222222;
-    --text-body: #333333;
-    --text-light: #555555;
-    --bg-page: #ffffff;
-    --bg-light: #f7f9fc;
-    --shadow: 0 2px 8px rgba(0,0,0,0.08);
-    --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
-    --radius: 10px;
-  }
+/* ============================================
+   CSS RESET & VARIABLES
+   ============================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #111827;
+  --bg-card: #1a1f35;
+  --bg-card-hover: #222842;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-blue: #3b82f6;
+  --accent-purple: #8b5cf6;
+  --accent-teal: #14b8a6;
+  --accent-cyan: #06b6d4;
+  --gradient-main: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #14b8a6 100%);
+  --gradient-card: linear-gradient(135deg, rgba(59,130,246,0.08) 0%, rgba(139,92,246,0.08) 100%);
+  --gradient-hero: linear-gradient(180deg, rgba(59,130,246,0.12) 0%, rgba(10,14,26,0) 60%);
+  --border-color: rgba(148,163,184,0.1);
+  --border-glow: rgba(59,130,246,0.3);
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.3);
+  --shadow-card-hover: 0 8px 40px rgba(59,130,246,0.15);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-med: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
 
-  body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-    background: #eef1f5;
-    color: var(--text-body);
-    line-height: 1.6;
-    font-size: 15px;
-  }
+html {
+  scroll-behavior: smooth;
+}
 
-  .container {
-    max-width: 860px;
-    margin: 0 auto;
-    background: var(--bg-page);
-  }
+body {
+  font-family: var(--font);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-  /* ===== PRINT BUTTON ===== */
-  .print-bar {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--primary);
-    padding: 12px 32px;
-    text-align: right;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
-  }
-  .print-btn {
-    background: var(--secondary);
-    color: #fff;
-    border: none;
-    padding: 10px 28px;
-    font-size: 15px;
-    font-weight: 600;
-    border-radius: 6px;
-    cursor: pointer;
-    letter-spacing: 0.3px;
-    transition: background 0.2s;
-  }
-  .print-btn:hover { background: #006d75; }
+/* ============================================
+   BACKGROUND EFFECTS
+   ============================================ */
+.bg-grid {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
 
-  /* ===== COVER PAGE ===== */
-  .cover {
-    background: linear-gradient(135deg, var(--primary) 0%, #0d2137 100%);
-    color: #ffffff;
-    padding: 80px 48px 60px;
-    text-align: center;
-    min-height: 90vh;
-    display: flex;
+.bg-glow {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-glow--blue {
+  top: -200px;
+  right: -100px;
+  background: var(--accent-blue);
+}
+
+.bg-glow--purple {
+  bottom: -200px;
+  left: -100px;
+  background: var(--accent-purple);
+}
+
+/* ============================================
+   PAGE WRAPPER & TRANSITIONS
+   ============================================ */
+.app-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+.page {
+  display: none;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--transition-med), transform var(--transition-med);
+  min-height: 100vh;
+}
+
+.page.active {
+  display: block;
+}
+
+.page.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   HEADER / NAVBAR
+   ============================================ */
+.navbar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 0 24px;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+  background: rgba(10,14,26,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.navbar__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.navbar__brand-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--gradient-main);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.navbar__progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.navbar__progress-bar {
+  width: 120px;
+  height: 6px;
+  background: rgba(148,163,184,0.15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.navbar__progress-fill {
+  height: 100%;
+  background: var(--gradient-main);
+  border-radius: 3px;
+  transition: width var(--transition-slow);
+  width: 0%;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  padding: 140px 24px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: var(--gradient-hero);
+  pointer-events: none;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.25);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent-blue);
+  margin-bottom: 24px;
+  animation: fadeInDown 0.6s ease both;
+}
+
+.hero__badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent-teal);
+  border-radius: 50%;
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+.hero__title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  animation: fadeInDown 0.6s ease 0.1s both;
+}
+
+.hero__title-gradient {
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero__subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--text-secondary);
+  max-width: 640px;
+  margin: 0 auto 36px;
+  line-height: 1.7;
+  animation: fadeInDown 0.6s ease 0.2s both;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeInDown 0.6s ease 0.3s both;
+}
+
+.hero__stats {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  margin-top: 56px;
+  animation: fadeInDown 0.6s ease 0.4s both;
+}
+
+.hero__stat {
+  text-align: center;
+}
+
+.hero__stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero__stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: var(--radius-md);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--gradient-main);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(59,130,246,0.3);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 30px rgba(59,130,246,0.45);
+}
+
+.btn--secondary {
+  background: rgba(148,163,184,0.08);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn--secondary:hover {
+  background: rgba(148,163,184,0.15);
+  border-color: rgba(148,163,184,0.25);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 10px 18px;
+  font-size: 0.85rem;
+}
+
+.btn--ghost:hover {
+  color: var(--text-primary);
+  background: rgba(148,163,184,0.08);
+}
+
+.btn--small {
+  padding: 10px 20px;
+  font-size: 0.85rem;
+}
+
+/* ============================================
+   SECTION TITLES
+   ============================================ */
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-header__overline {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--accent-teal);
+  margin-bottom: 12px;
+}
+
+.section-header__title {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.section-header__desc {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   PROGRESS TRACKER
+   ============================================ */
+.progress-section {
+  padding: 0 24px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.progress-tracker {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.progress-tracker__info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.progress-tracker__label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.progress-tracker__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.progress-tracker__bar-wrap {
+  flex: 2;
+  min-width: 250px;
+}
+
+.progress-tracker__bar {
+  width: 100%;
+  height: 10px;
+  background: rgba(148,163,184,0.1);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.progress-tracker__bar-fill {
+  height: 100%;
+  background: var(--gradient-main);
+  border-radius: 5px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0%;
+}
+
+.progress-tracker__text {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ============================================
+   MODULES GRID
+   ============================================ */
+.modules-section {
+  padding: 40px 24px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.module-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  cursor: pointer;
+  transition: all var(--transition-med);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.module-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: var(--gradient-main);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.module-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+.module-card:hover::before {
+  opacity: 1;
+}
+
+.module-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.module-card__icon {
+  width: 52px;
+  height: 52px;
+  background: var(--gradient-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  transition: transform var(--transition-fast);
+}
+
+.module-card:hover .module-card__icon {
+  transform: scale(1.1);
+}
+
+.module-card__badge {
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.module-card__badge--available {
+  background: rgba(20,184,166,0.12);
+  color: var(--accent-teal);
+  border: 1px solid rgba(20,184,166,0.25);
+}
+
+.module-card__badge--soon {
+  background: rgba(148,163,184,0.08);
+  color: var(--text-muted);
+  border: 1px solid rgba(148,163,184,0.15);
+}
+
+.module-card__number {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.module-card__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.module-card__desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.module-card__arrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all var(--transition-fast);
+}
+
+.module-card:hover .module-card__arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ============================================
+   MODULE PAGE
+   ============================================ */
+.module-page {
+  padding: 88px 24px 60px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.module-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  padding: 8px 0;
+  margin-bottom: 24px;
+  transition: color var(--transition-fast);
+  background: none;
+  border: none;
+  font-family: var(--font);
+}
+
+.module-page__back:hover {
+  color: var(--text-primary);
+}
+
+.module-page__header {
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.module-page__header-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.module-page__icon {
+  width: 56px;
+  height: 56px;
+  background: var(--gradient-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  flex-shrink: 0;
+}
+
+.module-page__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.module-page__number {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-teal);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.module-page__title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.module-page__desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-top: 8px;
+}
+
+/* Module Content Area */
+.module-page__content {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px;
+  min-height: 400px;
+  margin-bottom: 40px;
+}
+
+.module-page__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 300px;
+  gap: 16px;
+}
+
+.module-page__placeholder-icon {
+  font-size: 3rem;
+  opacity: 0.4;
+}
+
+.module-page__placeholder-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.module-page__placeholder-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 400px;
+}
+
+/* Module Navigation */
+.module-page__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.module-page__nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  color: inherit;
+  font-family: var(--font);
+  max-width: 48%;
+  min-width: 180px;
+}
+
+.module-page__nav-btn:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-glow);
+  transform: translateY(-2px);
+}
+
+.module-page__nav-btn--prev {
+  text-align: left;
+}
+
+.module-page__nav-btn--next {
+  text-align: right;
+  margin-left: auto;
+}
+
+.module-page__nav-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.module-page__nav-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  padding: 40px 24px;
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+  margin-top: auto;
+}
+
+.footer__text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer__link {
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+
+.footer__link:hover {
+  text-decoration: underline;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeInUp 0.5s ease both;
+}
+
+.modules-grid .module-card:nth-child(1) { animation-delay: 0.05s; }
+.modules-grid .module-card:nth-child(2) { animation-delay: 0.1s; }
+.modules-grid .module-card:nth-child(3) { animation-delay: 0.15s; }
+.modules-grid .module-card:nth-child(4) { animation-delay: 0.2s; }
+.modules-grid .module-card:nth-child(5) { animation-delay: 0.25s; }
+.modules-grid .module-card:nth-child(6) { animation-delay: 0.3s; }
+.modules-grid .module-card:nth-child(7) { animation-delay: 0.35s; }
+.modules-grid .module-card:nth-child(8) { animation-delay: 0.4s; }
+.modules-grid .module-card:nth-child(9) { animation-delay: 0.45s; }
+.modules-grid .module-card:nth-child(10) { animation-delay: 0.5s; }
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148,163,184,0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148,163,184,0.35);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .hero {
+    padding: 120px 20px 60px;
+  }
+  .hero__stats {
+    gap: 24px;
+  }
+  .hero__stat-value {
+    font-size: 1.4rem;
+  }
+  .modules-grid {
+    grid-template-columns: 1fr;
+  }
+  .module-page {
+    padding: 88px 16px 40px;
+  }
+  .module-page__content {
+    padding: 28px 20px;
+  }
+  .module-page__nav-btn {
+    max-width: 100%;
+    min-width: unset;
+    flex: 1;
+  }
+  .progress-tracker {
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-  .cover-icon { font-size: 64px; margin-bottom: 24px; }
-  .cover h1 {
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    margin-bottom: 16px;
-    line-height: 1.3;
-  }
-  .cover .module-tag {
-    display: inline-block;
-    background: var(--secondary);
-    color: #fff;
-    padding: 6px 20px;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 20px;
-    letter-spacing: 0.5px;
-  }
-  .cover .lesson-title {
-    font-size: 24px;
-    font-weight: 600;
-    color: #b2dfdb;
-    margin-bottom: 12px;
-  }
-  .cover .subtitle {
-    font-size: 17px;
-    color: #b0bec5;
-    margin-bottom: 32px;
-    max-width: 520px;
-  }
-  .cover .note {
-    font-size: 13px;
-    color: #78909c;
-    border-top: 1px solid rgba(255,255,255,0.12);
-    padding-top: 24px;
-    margin-top: 16px;
-  }
-  .cover .divider-line {
-    width: 80px;
-    height: 3px;
-    background: var(--secondary);
-    margin: 20px auto;
-    border-radius: 2px;
-  }
-
-  /* ===== SECTION PAGES ===== */
-  .page {
-    padding: 48px 40px 56px;
-    border-top: 4px solid var(--secondary);
-  }
-  .page-title {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 28px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid #e0e0e0;
-  }
-  .page-title .emoji { margin-right: 8px; }
-
-  /* ===== DIAGRAM ===== */
-  .diagram-wrapper {
-    background: var(--bg-light);
-    border-radius: var(--radius);
-    padding: 32px 20px;
-    margin-bottom: 28px;
-    box-shadow: var(--shadow);
-    overflow-x: auto;
-  }
-  .diagram-flow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    flex-wrap: nowrap;
-    min-width: 700px;
-  }
-  .diagram-box {
-    border-radius: 10px;
-    padding: 14px 16px;
-    text-align: center;
-    font-size: 13px;
-    font-weight: 600;
-    min-width: 120px;
-    max-width: 150px;
-    box-shadow: var(--shadow);
-    line-height: 1.4;
-    flex-shrink: 0;
-  }
-  .diagram-box .box-icon { font-size: 26px; display: block; margin-bottom: 6px; }
-  .diagram-box .box-label { font-size: 11px; font-weight: 400; color: inherit; opacity: 0.85; display: block; margin-top: 4px; }
-  .box-isp { background: var(--primary); color: #fff; }
-  .box-ont { background: var(--ont-green); color: #fff; }
-  .box-router { background: var(--secondary); color: #fff; min-width: 140px; border: 3px solid #004d56; }
-  .diagram-arrow {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0 4px;
-    flex-shrink: 0;
-  }
-  .arrow-line {
-    width: 40px;
-    height: 3px;
-    position: relative;
-  }
-  .arrow-line::after {
-    content: '';
-    position: absolute;
-    right: -6px;
-    top: -4px;
-    width: 0; height: 0;
-    border-top: 5.5px solid transparent;
-    border-bottom: 5.5px solid transparent;
-  }
-  .arrow-fiber .arrow-line { background: #ff8f00; }
-  .arrow-fiber .arrow-line::after { border-left: 8px solid #ff8f00; }
-  .arrow-ethernet .arrow-line { background: #546e7a; }
-  .arrow-ethernet .arrow-line::after { border-left: 8px solid #546e7a; }
-  .arrow-wifi .arrow-line { background: var(--secondary); }
-  .arrow-wifi .arrow-line::after { border-left: 8px solid var(--secondary); }
-  .arrow-label {
-    font-size: 9px;
-    color: var(--text-light);
-    margin-top: 4px;
-    white-space: nowrap;
-    font-weight: 600;
-  }
-
-  /* Diagram split */
-  .diagram-split {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-left: 0;
-  }
-  .diagram-group-label {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 4px;
-    text-align: left;
-  }
-  .diagram-devices {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .diagram-device {
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 11px;
-    text-align: center;
-    min-width: 72px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-    line-height: 1.3;
-  }
-  .device-wifi { background: var(--accent-blue); color: #0277bd; }
-  .device-eth { background: var(--accent-orange); color: #e65100; }
-  .diagram-device .dev-icon { font-size: 18px; display: block; margin-bottom: 2px; }
-
-  /* Legend */
-  .diagram-legend {
-    display: flex;
-    gap: 20px;
-    margin-top: 20px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--text-light);
-  }
-  .legend-color {
-    width: 28px;
-    height: 4px;
-    border-radius: 2px;
-  }
-
-  .diagram-explanation {
-    margin-top: 24px;
-    background: #fff;
-    border-left: 4px solid var(--secondary);
-    padding: 16px 20px;
-    border-radius: 0 8px 8px 0;
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--text-body);
-  }
-
-  /* ===== GLOSSARY CARDS ===== */
-  .glossary-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .glossary-card {
-    background: #fff;
-    border-radius: var(--radius);
-    padding: 20px 24px;
-    box-shadow: var(--shadow);
-    border-left: 5px solid var(--secondary);
-    transition: box-shadow 0.2s;
-  }
-  .glossary-card:nth-child(odd) { border-left-color: var(--primary); }
-  .glossary-card-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
-  }
-  .glossary-icon { font-size: 24px; }
-  .glossary-term {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--primary);
-  }
-  .glossary-def {
-    font-size: 14px;
-    color: var(--text-body);
-    line-height: 1.7;
-  }
-  .glossary-analogy {
-    margin-top: 8px;
-    padding: 10px 14px;
-    background: #fff8e1;
-    border-radius: 6px;
-    font-size: 13px;
-    color: #f57f17;
-    font-style: italic;
-  }
-  .glossary-analogy::before { content: '💡 '; }
-  .glossary-note {
-    margin-top: 8px;
-    padding: 8px 14px;
-    background: var(--accent-green);
-    border-radius: 6px;
-    font-size: 13px;
-    color: var(--ont-green);
-  }
-  .glossary-note::before { content: 'ℹ️ '; }
-
-  /* ===== DEVICES SECTION ===== */
-  .devices-section { margin-bottom: 32px; }
-  .devices-subtitle {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 16px;
-    padding-left: 4px;
-  }
-  .devices-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-  .device-card {
-    border-radius: var(--radius);
-    padding: 16px 18px;
-    box-shadow: var(--shadow);
-    display: flex;
     align-items: flex-start;
-    gap: 12px;
   }
-  .device-card-wifi { background: var(--accent-blue); border: 1px solid #b3e5fc; }
-  .device-card-eth { background: var(--accent-orange); border: 1px solid #ffe0b2; }
-  .device-card-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
-  .device-card-name {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 4px;
+  .progress-tracker__bar-wrap {
+    width: 100%;
   }
-  .device-card-desc {
-    font-size: 13px;
-    color: var(--text-light);
-    line-height: 1.5;
+  .navbar__progress {
+    display: none;
   }
+}
 
-  /* ===== SUMMARY ===== */
-  .summary-box {
-    background: linear-gradient(135deg, #f7f9fc 0%, #e8f5e9 100%);
-    border: 2px solid #c8e6c9;
-    border-radius: var(--radius);
-    padding: 28px 32px;
-    box-shadow: var(--shadow-md);
-  }
-  .summary-list {
-    list-style: none;
-    padding: 0;
-  }
-  .summary-list li {
-    padding: 10px 0;
-    border-bottom: 1px solid #e0e0e0;
-    font-size: 14px;
-    line-height: 1.7;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .summary-list li:last-child { border-bottom: none; }
-  .summary-num {
-    background: var(--secondary);
-    color: #fff;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    display: flex;
+@media (max-width: 480px) {
+  .hero__actions {
+    flex-direction: column;
     align-items: center;
+  }
+  .btn {
+    width: 100%;
     justify-content: center;
-    font-size: 13px;
-    font-weight: 700;
-    flex-shrink: 0;
-    margin-top: 1px;
   }
-  .next-lesson {
-    margin-top: 24px;
-    padding: 16px 20px;
-    background: #fff3e0;
-    border-radius: 8px;
-    border-left: 4px solid #ff8f00;
-    font-size: 14px;
-    color: #e65100;
+  .module-card {
+    padding: 22px;
   }
-  .next-lesson strong { color: #bf360c; }
+}
 
-  /* ===== FOOTER ===== */
-  .page-footer {
-    text-align: center;
-    padding: 16px 40px;
-    font-size: 11px;
-    color: #90a4ae;
-    border-top: 1px solid #e0e0e0;
-    background: #fafafa;
-  }
+/* ============================================
+   MODULE CONTENT STYLES (para conteúdo futuro)
+   ============================================ */
+.module-page__content h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 32px 0 16px 0;
+  color: var(--text-primary);
+}
 
-  /* ===== PRINT STYLES ===== */
-  @media print {
-    @page {
-      size: A4;
-      margin: 18mm 16mm 20mm 16mm;
-    }
+.module-page__content h2:first-child {
+  margin-top: 0;
+}
 
-    body {
-      background: #fff;
-      font-size: 12pt;
-      color: #000;
-    }
+.module-page__content h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 24px 0 12px 0;
+  color: var(--text-primary);
+}
 
-    .print-bar { display: none !important; }
+.module-page__content p {
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 1rem;
+}
 
-    .container {
-      max-width: 100%;
-      box-shadow: none;
-    }
+.module-page__content ul, .module-page__content ol {
+  margin: 12px 0 20px 24px;
+  color: var(--text-secondary);
+}
 
-    .cover {
-      min-height: auto;
-      padding: 60px 32px 48px;
-      page-break-after: always;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
+.module-page__content li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
 
-    .page {
-      page-break-before: always;
-      padding: 32px 8px 40px;
-      border-top: 3px solid var(--secondary);
-    }
+.module-page__content code {
+  background: rgba(59,130,246,0.1);
+  color: var(--accent-cyan);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
 
-    .glossary-card,
-    .device-card,
-    .summary-box {
-      box-shadow: none;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-      break-inside: avoid;
-    }
+.module-page__content pre {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin: 16px 0;
+  overflow-x: auto;
+  font-size: 0.88rem;
+}
 
-    .diagram-wrapper {
-      box-shadow: none;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
+.module-page__content img {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  margin: 20px 0;
+}
 
-    .diagram-box, .diagram-device {
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
+.module-page__content blockquote {
+  border-left: 3px solid var(--accent-blue);
+  padding: 12px 20px;
+  margin: 16px 0;
+  background: rgba(59,130,246,0.05);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
 
-    .page-footer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
+.module-page__content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
 
-    .devices-grid {
-      grid-template-columns: 1fr 1fr;
-    }
+.module-page__content th, .module-page__content td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
 
-    .next-lesson {
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-  }
+.module-page__content th {
+  font-weight: 600;
+  color: var(--text-primary);
+  background: rgba(148,163,184,0.05);
+}
+
+.info-box {
+  background: rgba(59,130,246,0.08);
+  border: 1px solid rgba(59,130,246,0.2);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+
+.info-box--warning {
+  background: rgba(245,158,11,0.08);
+  border-color: rgba(245,158,11,0.2);
+}
+
+.info-box--success {
+  background: rgba(20,184,166,0.08);
+  border-color: rgba(20,184,166,0.2);
+}
 </style>
 </head>
 <body>
 
-<div class="container">
+<!-- Background Effects -->
+<div class="bg-grid"></div>
+<div class="bg-glow bg-glow--blue"></div>
+<div class="bg-glow bg-glow--purple"></div>
 
-  <!-- PRINT BUTTON -->
-  <div class="print-bar">
-    <button class="print-btn" onclick="window.print()">🖨️ Imprimir / Guardar como PDF</button>
-  </div>
-
-  <!-- ==================== PAGE 1: COVER ==================== -->
-  <div class="cover">
-    <div class="cover-icon">🌐</div>
-    <div class="module-tag">Módulo 1 — Conhecer a Rede</div>
-    <h1>Curso para Configuração<br>de Routers em Casa</h1>
-    <div class="divider-line"></div>
-    <div class="lesson-title">Aula 1.1 — O Percurso da Internet até à Sua Casa</div>
-    <div class="subtitle">Resumo Completo: Circuito, Definições e Conceitos</div>
-    <div class="note">📄 Material de apoio ao aluno</div>
-  </div>
-
-  <!-- ==================== PAGE 2: CIRCUIT DIAGRAM ==================== -->
-  <div class="page">
-    <div class="page-title"><span class="emoji">🔄</span> O Percurso do Sinal de Internet</div>
-
-    <div class="diagram-wrapper">
-      <div class="diagram-flow">
-
-        <!-- ISP -->
-        <div class="diagram-box box-isp">
-          <span class="box-icon">🏢</span>
-          Central do<br>Operador de Serviço
-          <span class="box-label">(ISP)</span>
-        </div>
-
-        <!-- Arrow: Fiber -->
-        <div class="diagram-arrow arrow-fiber">
-          <div class="arrow-line"></div>
-          <span class="arrow-label">Fibra Óptica 🔶</span>
-        </div>
-
-        <!-- ONT -->
-        <div class="diagram-box box-ont">
-          <span class="box-icon">📦</span>
-          ONT
-          <span class="box-label">Terminal de Rede Óptica</span>
-        </div>
-
-        <!-- Arrow: Ethernet -->
-        <div class="diagram-arrow arrow-ethernet">
-          <div class="arrow-line"></div>
-          <span class="arrow-label">Cabo Ethernet 🔌</span>
-        </div>
-
-        <!-- Router -->
-        <div class="diagram-box box-router">
-          <span class="box-icon">📡</span>
-          Router Wi-Fi
-          <span class="box-label">O "cérebro" da rede</span>
-        </div>
-
-        <!-- Arrow: Split -->
-        <div class="diagram-arrow arrow-wifi">
-          <div class="arrow-line"></div>
-          <span class="arrow-label">Distribui</span>
-        </div>
-
-        <!-- Devices split -->
-        <div class="diagram-split">
-          <div>
-            <div class="diagram-group-label">📶 Wi-Fi (sem fios)</div>
-            <div class="diagram-devices">
-              <div class="diagram-device device-wifi"><span class="dev-icon">💻</span>Laptop</div>
-              <div class="diagram-device device-wifi"><span class="dev-icon">📱</span>Telemóvel</div>
-              <div class="diagram-device device-wifi"><span class="dev-icon">📺</span>Smart TV</div>
-              <div class="diagram-device device-wifi"><span class="dev-icon">🎮</span>Consola</div>
-              <div class="diagram-device device-wifi"><span class="dev-icon">🗣️</span>Alexa</div>
-              <div class="diagram-device device-wifi"><span class="dev-icon">📷</span>Câmara</div>
-              <div class="diagram-device device-wifi"><span class="dev-icon">💡</span>IoT</div>
-            </div>
-          </div>
-          <div>
-            <div class="diagram-group-label">🔌 Ethernet (cabo)</div>
-            <div class="diagram-devices">
-              <div class="diagram-device device-eth"><span class="dev-icon">🖥️</span>Desktop</div>
-              <div class="diagram-device device-eth"><span class="dev-icon">🖨️</span>Impressora</div>
-              <div class="diagram-device device-eth"><span class="dev-icon">💾</span>NAS</div>
-            </div>
-          </div>
-        </div>
-
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="navbar__inner">
+    <a class="navbar__brand" onclick="navigateTo('home')">
+      <span class="navbar__brand-icon">🛡️</span>
+      <span>Router Seguro</span>
+    </a>
+    <div class="navbar__progress">
+      <div class="navbar__progress-bar">
+        <div class="navbar__progress-fill" id="navProgressFill"></div>
       </div>
+      <span id="navProgressText">0/10</span>
+    </div>
+  </div>
+</nav>
 
-      <!-- Legend -->
-      <div class="diagram-legend">
-        <div class="legend-item">
-          <div class="legend-color" style="background:#ff8f00;"></div>
-          Fibra Óptica (sinal de luz)
+<!-- App Wrapper -->
+<div class="app-wrapper">
+
+  <!-- ============================================
+       HOME PAGE
+       ============================================ -->
+  <section class="page" id="page-home">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero__badge">Novo Curso 2025</div>
+      <h1 class="hero__title">
+        Segurança no<br>
+        <span class="hero__title-gradient">Router de Casa</span>
+      </h1>
+      <p class="hero__subtitle">
+        Aprenda a configurar e proteger a sua rede doméstica — mesmo sem experiência técnica. 
+        Um guia completo, prático e em português, com exemplos reais no router Vodafone.
+      </p>
+      <div class="hero__actions">
+        <button class="btn btn--primary" onclick="navigateTo('modulo1')">
+          Começar o Curso →
+        </button>
+        <button class="btn btn--secondary" onclick="document.getElementById('modules-section').scrollIntoView({behavior:'smooth'})">
+          Ver Módulos
+        </button>
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <div class="hero__stat-value">10</div>
+          <div class="hero__stat-label">Módulos</div>
         </div>
-        <div class="legend-item">
-          <div class="legend-color" style="background:#546e7a;"></div>
-          Cabo Ethernet (sinal elétrico)
+        <div class="hero__stat">
+          <div class="hero__stat-value">50+</div>
+          <div class="hero__stat-label">Exercícios</div>
         </div>
-        <div class="legend-item">
-          <div class="legend-color" style="background:#00838f;"></div>
-          Wi-Fi (sem fios)
+        <div class="hero__stat">
+          <div class="hero__stat-value">100%</div>
+          <div class="hero__stat-label">Prático</div>
         </div>
       </div>
     </div>
 
-    <div class="diagram-explanation">
-      <strong>Como funciona?</strong> O sinal de Internet nasce na <strong>central do seu operador de serviço</strong> e viaja até à sua casa através de um <strong>cabo de fibra óptica</strong> (sob a forma de luz). Ao chegar, o <strong>ONT</strong> converte esse sinal de luz num sinal elétrico. Esse sinal segue por <strong>cabo Ethernet</strong> até ao <strong>router Wi-Fi</strong>, que é o equipamento central da sua rede — o "cérebro" que distribui a Internet para todos os dispositivos da casa, seja por <strong>Wi-Fi</strong> (sem fios) ou por <strong>cabo Ethernet</strong>.
-    </div>
-  </div>
-
-  <!-- ==================== PAGE 3: GLOSSARY ==================== -->
-  <div class="page">
-    <div class="page-title"><span class="emoji">📖</span> Glossário — Definições de Todos os Elementos</div>
-
-    <div class="glossary-grid">
-
-      <!-- 1. ISP -->
-      <div class="glossary-card">
-        <div class="glossary-card-header">
-          <span class="glossary-icon">🏢</span>
-          <span class="glossary-term">Operador de Serviço (ISP)</span>
+    <!-- Progress Tracker -->
+    <div class="progress-section">
+      <div class="progress-tracker">
+        <div class="progress-tracker__info">
+          <div class="progress-tracker__label">O seu progresso</div>
+          <div class="progress-tracker__title" id="progressTitle">0 de 10 módulos concluídos</div>
         </div>
-        <div class="glossary-def">
-          <em>Internet Service Provider</em> — A empresa que fornece a ligação à Internet ao seu domicílio (o seu operador de telecomunicações). É na central do operador que "nasce" o sinal que chega à sua casa através de fibra óptica ou outra tecnologia.
-        </div>
-      </div>
-
-      <!-- 2. Fibra -->
-      <div class="glossary-card">
-        <div class="glossary-card-header">
-          <span class="glossary-icon">🔶</span>
-          <span class="glossary-term">Fibra Óptica</span>
-        </div>
-        <div class="glossary-def">
-          Um cabo especial feito de finíssimos fios de vidro que transporta dados sob a forma de luz. É a tecnologia mais rápida disponível atualmente para ligações domésticas, permitindo velocidades muito superiores ao antigo cabo de cobre (ADSL).
-        </div>
-        <div class="glossary-analogy">Imagine uma autoestrada de luz onde a informação viaja à velocidade da luz — sem engarrafamentos!</div>
-      </div>
-
-      <!-- 3. ONT -->
-      <div class="glossary-card">
-        <div class="glossary-card-header">
-          <span class="glossary-icon">📦</span>
-          <span class="glossary-term">ONT (Optical Network Terminal)</span>
-        </div>
-        <div class="glossary-def">
-          <em>Terminal de Rede Óptica</em> — A caixinha que o técnico instala na sua casa quando ativa a fibra óptica. Funciona como um <strong>"tradutor"</strong>: recebe o sinal de luz vindo da fibra óptica e converte-o num sinal elétrico que o router consegue interpretar e distribuir.
-        </div>
-        <div class="glossary-analogy">É como um amigo bilingue que recebe uma carta escrita em chinês e a traduz para português, para que toda a gente em casa a consiga ler.</div>
-        <div class="glossary-note">Em muitos routers recentes dos operadores, o ONT já vem <strong>integrado dentro do próprio router</strong> — tudo num único aparelho. Mas o conceito é o mesmo: algures dentro daquele equipamento, há uma peça que faz essa "tradução".</div>
-      </div>
-
-      <!-- 4. Ethernet -->
-      <div class="glossary-card">
-        <div class="glossary-card-header">
-          <span class="glossary-icon">🔌</span>
-          <span class="glossary-term">Cabo Ethernet</span>
-        </div>
-        <div class="glossary-def">
-          Um cabo com uma ficha parecida com a do telefone (mas ligeiramente maior) que liga equipamentos por fio. Proporciona uma ligação <strong>mais estável e rápida</strong> do que Wi-Fi. É utilizado para ligar o ONT ao router e, opcionalmente, dispositivos fixos (como o computador de secretária) diretamente ao router.
-        </div>
-      </div>
-
-      <!-- 5. Router -->
-      <div class="glossary-card">
-        <div class="glossary-card-header">
-          <span class="glossary-icon">📡</span>
-          <span class="glossary-term">Router Wi-Fi</span>
-        </div>
-        <div class="glossary-def">
-          O <strong>"cérebro"</strong> da sua rede doméstica. Recebe a Internet do ONT e distribui-a para todos os dispositivos da casa, tanto por <strong>Wi-Fi</strong> (sem fios) como por <strong>cabo Ethernet</strong>. É o equipamento central que gere toda a comunicação na sua rede — decide para onde vão os dados e garante que cada dispositivo recebe a informação correta.
-        </div>
-      </div>
-
-      <!-- 6. Wi-Fi -->
-      <div class="glossary-card">
-        <div class="glossary-card-header">
-          <span class="glossary-icon">📶</span>
-          <span class="glossary-term">Wi-Fi (Wireless Fidelity)</span>
-        </div>
-        <div class="glossary-def">
-          Tecnologia que permite ligar dispositivos à Internet <strong>sem fios</strong>, através de ondas de rádio emitidas pelo router. Oferece conveniência e mobilidade — pode andar pela casa com o telemóvel sem perder a ligação. Contudo, pode ser menos estável que uma ligação por cabo, especialmente a grandes distâncias do router ou com muitos obstáculos (paredes, pisos).
-        </div>
-      </div>
-
-      <!-- 7. IP -->
-      <div class="glossary-card">
-        <div class="glossary-card-header">
-          <span class="glossary-icon">🏷️</span>
-          <span class="glossary-term">Endereço IP</span>
-        </div>
-        <div class="glossary-def">
-          Um <strong>"número de identificação" único</strong> atribuído a cada dispositivo ligado à rede. Permite que os dados cheguem ao dispositivo certo, sem confusões.
-        </div>
-        <div class="glossary-analogy">É como a morada da sua casa: sem ela, o carteiro não sabe onde entregar a encomenda. Cada dispositivo na rede tem a sua "morada" (endereço IP) única.</div>
-      </div>
-
-      <!-- 8. LAN -->
-      <div class="glossary-card">
-        <div class="glossary-card-header">
-          <span class="glossary-icon">🏠</span>
-          <span class="glossary-term">Rede Local (LAN)</span>
-        </div>
-        <div class="glossary-def">
-          <em>Local Area Network</em> — A rede privada dentro da sua casa, formada por <strong>todos os dispositivos ligados ao router</strong>. O computador, o telemóvel, a Smart TV, a impressora — tudo o que está ligado ao seu router (por Wi-Fi ou cabo) faz parte da sua LAN. Os dispositivos dentro da mesma LAN podem comunicar entre si e partilhar recursos (como uma impressora).
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ==================== PAGE 4: DEVICES ==================== -->
-  <div class="page">
-    <div class="page-title"><span class="emoji">📱</span> Dispositivos Típicos na Rede de Casa</div>
-
-    <!-- Wi-Fi Devices -->
-    <div class="devices-section">
-      <div class="devices-subtitle">📶 Dispositivos por Wi-Fi (sem fios)</div>
-      <div class="devices-grid">
-
-        <div class="device-card device-card-wifi">
-          <div class="device-card-icon">💻</div>
-          <div>
-            <div class="device-card-name">Computador Portátil (Laptop)</div>
-            <div class="device-card-desc">Liga-se por Wi-Fi. Ideal para mobilidade dentro de casa — pode trabalhar no escritório, na sala ou no jardim.</div>
+        <div class="progress-tracker__bar-wrap">
+          <div class="progress-tracker__bar">
+            <div class="progress-tracker__bar-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-tracker__text">
+            <span id="progressPercent">0%</span>
+            <span>Objetivo: 100%</span>
           </div>
         </div>
-
-        <div class="device-card device-card-wifi">
-          <div class="device-card-icon">📱</div>
-          <div>
-            <div class="device-card-name">Telemóvel / Tablet</div>
-            <div class="device-card-desc">Dispositivos móveis que usam Wi-Fi para aceder à Internet, aplicações, redes sociais e comunicação.</div>
-          </div>
-        </div>
-
-        <div class="device-card device-card-wifi">
-          <div class="device-card-icon">📺</div>
-          <div>
-            <div class="device-card-name">Smart TV</div>
-            <div class="device-card-desc">Televisão com acesso à Internet. Permite streaming de conteúdos como Netflix, YouTube, Disney+ e outros serviços.</div>
-          </div>
-        </div>
-
-        <div class="device-card device-card-wifi">
-          <div class="device-card-icon">🎮</div>
-          <div>
-            <div class="device-card-name">Consola de Jogos</div>
-            <div class="device-card-desc">PlayStation, Xbox, Nintendo Switch. Usa Wi-Fi para jogos online, atualizações e downloads de jogos.</div>
-          </div>
-        </div>
-
-        <div class="device-card device-card-wifi">
-          <div class="device-card-icon">🗣️</div>
-          <div>
-            <div class="device-card-name">Assistente de Voz</div>
-            <div class="device-card-desc">Alexa, Google Home. Controla dispositivos inteligentes da casa e responde a comandos e perguntas por voz.</div>
-          </div>
-        </div>
-
-        <div class="device-card device-card-wifi">
-          <div class="device-card-icon">📷</div>
-          <div>
-            <div class="device-card-name">Câmara IP / Segurança</div>
-            <div class="device-card-desc">Câmara de vigilância ligada à rede Wi-Fi. Permite ver imagens em tempo real remotamente através do telemóvel.</div>
-          </div>
-        </div>
-
-        <div class="device-card device-card-wifi">
-          <div class="device-card-icon">💡</div>
-          <div>
-            <div class="device-card-name">Dispositivos IoT (Internet das Coisas)</div>
-            <div class="device-card-desc">Lâmpadas inteligentes, tomadas inteligentes, sensores de temperatura e movimento. São os dispositivos da "casa inteligente".</div>
-          </div>
-        </div>
-
       </div>
     </div>
 
-    <!-- Ethernet Devices -->
-    <div class="devices-section">
-      <div class="devices-subtitle">🔌 Dispositivos por Cabo Ethernet</div>
-      <div class="devices-grid">
-
-        <div class="device-card device-card-eth">
-          <div class="device-card-icon">🖥️</div>
-          <div>
-            <div class="device-card-name">Computador Fixo (Desktop)</div>
-            <div class="device-card-desc">Ligação por cabo Ethernet ao router. Mais estável e rápida que Wi-Fi — ideal para trabalho, edição de vídeo ou jogos competitivos.</div>
-          </div>
-        </div>
-
-        <div class="device-card device-card-eth">
-          <div class="device-card-icon">🖨️</div>
-          <div>
-            <div class="device-card-name">Impressora de Rede</div>
-            <div class="device-card-desc">Impressora partilhada na rede. Qualquer dispositivo da casa pode enviar documentos para imprimir sem ligação direta por USB.</div>
-          </div>
-        </div>
-
-        <div class="device-card device-card-eth">
-          <div class="device-card-icon">💾</div>
-          <div>
-            <div class="device-card-name">NAS (Network Attached Storage)</div>
-            <div class="device-card-desc">Disco rígido ligado à rede. Guarda ficheiros (fotos, vídeos, documentos) acessíveis a todos os dispositivos da casa — como uma "nuvem" pessoal.</div>
-          </div>
-        </div>
-
+    <!-- Modules Grid -->
+    <div class="modules-section" id="modules-section">
+      <div class="section-header">
+        <div class="section-header__overline">Programa do Curso</div>
+        <h2 class="section-header__title">10 Módulos para Dominar a Segurança da Sua Rede</h2>
+        <p class="section-header__desc">Cada módulo foi desenhado para ser prático, visual e fácil de seguir. Avance ao seu ritmo.</p>
+      </div>
+      <div class="modules-grid" id="modulesGrid">
+        <!-- Module cards are generated by JavaScript -->
       </div>
     </div>
-  </div>
 
-  <!-- ==================== PAGE 5: SUMMARY ==================== -->
-  <div class="page">
-    <div class="page-title"><span class="emoji">✅</span> Resumo — O Que Aprendemos</div>
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="footer__text">
+        © 2025 Segurança no Router de Casa — Curso Completo. Todos os direitos reservados.
+      </p>
+    </footer>
+  </section>
 
-    <div class="summary-box">
-      <ul class="summary-list">
-        <li>
-          <span class="summary-num">1</span>
-          <span>A Internet chega à sua casa através de <strong>fibra óptica</strong>, que é convertida pelo <strong>ONT</strong> num sinal elétrico que o router consegue interpretar.</span>
-        </li>
-        <li>
-          <span class="summary-num">2</span>
-          <span>O <strong>router</strong> é o equipamento central — o "cérebro" — que distribui a Internet para todos os seus dispositivos, tanto por Wi-Fi como por cabo.</span>
-        </li>
-        <li>
-          <span class="summary-num">3</span>
-          <span>Existem duas formas de ligação: <strong>Wi-Fi</strong> (sem fios, mais conveniente e com mobilidade) e <strong>Ethernet</strong> (por cabo, mais estável e rápida).</span>
-        </li>
-        <li>
-          <span class="summary-num">4</span>
-          <span>Todos os dispositivos ligados ao seu router formam a sua <strong>rede local (LAN)</strong> — a rede privada da sua casa.</span>
-        </li>
-        <li>
-          <span class="summary-num">5</span>
-          <span>O percurso é <strong>sempre o mesmo</strong>, independentemente do operador de serviço que utiliza: Central → Fibra → ONT → Router → Dispositivos.</span>
-        </li>
-        <li>
-          <span class="summary-num">6</span>
-          <span>Quanto mais dispositivos ligar à rede, mais importante se torna <strong>garantir a segurança do router</strong> — tema que vamos abordar nas próximas aulas!</span>
-        </li>
-      </ul>
-
-      <div class="next-lesson">
-        <strong>🔜 Próxima aula:</strong> Aula 1.2 — Vamos explorar as diferenças entre <strong>Wi-Fi 4, 5, 6 e 7</strong> e perceber qual a geração que o seu router utiliza, o que muda em termos de velocidade e segurança.
-      </div>
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <div class="page-footer">
-    Curso para Configuração de Routers em Casa — Módulo 1, Aula 1.1 &nbsp;|&nbsp; Material de apoio ao aluno
-  </div>
+  <!-- ============================================
+       MODULE PAGES (Generated by JavaScript)
+       ============================================ -->
+  <div id="module-pages-container"></div>
 
 </div>
 
+<script>
+/* ============================================
+   DATA — MÓDULOS DO CURSO
+   ============================================ */
+const MODULES = [
+  {
+    id: 1,
+    icon: '🌐',
+    title: 'O Que é um Router e Como Funciona?',
+    desc: 'Introdução ao mundo das redes domésticas',
+    status: 'available'
+  },
+  {
+    id: 2,
+    icon: '📡',
+    title: 'Tipos de Wi-Fi: Do 4G ao Wi-Fi 7',
+    desc: 'Entenda as gerações de Wi-Fi e as suas diferenças',
+    status: 'available'
+  },
+  {
+    id: 3,
+    icon: '🔑',
+    title: 'Primeiro Acesso ao Router (Exemplo Vodafone)',
+    desc: 'Como entrar no painel de administração do seu router',
+    status: 'available'
+  },
+  {
+    id: 4,
+    icon: '🔒',
+    title: 'Alterar Passwords — A Primeira Linha de Defesa',
+    desc: 'Mude as passwords padrão e proteja o acesso',
+    status: 'available'
+  },
+  {
+    id: 5,
+    icon: '🛡️',
+    title: 'Configurar o Wi-Fi com Segurança',
+    desc: 'WPA3, nomes de rede e boas práticas',
+    status: 'available'
+  },
+  {
+    id: 6,
+    icon: '📱',
+    title: 'Controlo de Dispositivos na Rede',
+    desc: 'Veja e controle quem está ligado à sua rede',
+    status: 'soon'
+  },
+  {
+    id: 7,
+    icon: '🧱',
+    title: 'Firewall e Proteções Avançadas',
+    desc: 'Ative e configure a firewall do router',
+    status: 'soon'
+  },
+  {
+    id: 8,
+    icon: '👥',
+    title: 'Rede de Convidados — Separar para Proteger',
+    desc: 'Crie uma rede separada para visitantes',
+    status: 'soon'
+  },
+  {
+    id: 9,
+    icon: '🔄',
+    title: 'Atualizações e Manutenção do Router',
+    desc: 'Mantenha o firmware atualizado e o router saudável',
+    status: 'soon'
+  },
+  {
+    id: 10,
+    icon: '✅',
+    title: 'Exercícios Práticos e Teste Final',
+    desc: 'Teste os seus conhecimentos com exercícios e quiz',
+    status: 'soon'
+  }
+];
+
+/* ============================================
+   PROGRESS MANAGEMENT
+   ============================================ */
+function getCompletedModules() {
+  try {
+    const data = localStorage.getItem('routerCurso_completed');
+    return data ? JSON.parse(data) : [];
+  } catch(e) {
+    return [];
+  }
+}
+
+function toggleModuleComplete(moduleId) {
+  let completed = getCompletedModules();
+  if (completed.includes(moduleId)) {
+    completed = completed.filter(id => id !== moduleId);
+  } else {
+    completed.push(moduleId);
+  }
+  localStorage.setItem('routerCurso_completed', JSON.stringify(completed));
+  updateProgress();
+}
+
+function updateProgress() {
+  const completed = getCompletedModules();
+  const count = completed.length;
+  const percent = Math.round((count / MODULES.length) * 100);
+
+  const progressFill = document.getElementById('progressFill');
+  const progressTitle = document.getElementById('progressTitle');
+  const progressPercent = document.getElementById('progressPercent');
+  const navFill = document.getElementById('navProgressFill');
+  const navText = document.getElementById('navProgressText');
+
+  if (progressFill) progressFill.style.width = percent + '%';
+  if (progressTitle) progressTitle.textContent = count + ' de 10 módulos concluídos';
+  if (progressPercent) progressPercent.textContent = percent + '%';
+  if (navFill) navFill.style.width = percent + '%';
+  if (navText) navText.textContent = count + '/10';
+
+  // Update card badges if on home
+  MODULES.forEach(m => {
+    const badge = document.getElementById('badge-' + m.id);
+    if (badge && completed.includes(m.id)) {
+      badge.className = 'module-card__badge module-card__badge--available';
+      badge.textContent = '✓ Concluído';
+    } else if (badge && m.status === 'available') {
+      badge.className = 'module-card__badge module-card__badge--available';
+      badge.textContent = 'Disponível';
+    } else if (badge) {
+      badge.className = 'module-card__badge module-card__badge--soon';
+      badge.textContent = 'Em breve';
+    }
+  });
+}
+
+/* ============================================
+   RENDER — MODULE CARDS (HOME)
+   ============================================ */
+function renderModuleCards() {
+  const grid = document.getElementById('modulesGrid');
+  const completed = getCompletedModules();
+
+  grid.innerHTML = MODULES.map(m => {
+    const isCompleted = completed.includes(m.id);
+    let badgeClass, badgeText;
+    if (isCompleted) {
+      badgeClass = 'module-card__badge--available';
+      badgeText = '✓ Concluído';
+    } else if (m.status === 'available') {
+      badgeClass = 'module-card__badge--available';
+      badgeText = 'Disponível';
+    } else {
+      badgeClass = 'module-card__badge--soon';
+      badgeText = 'Em breve';
+    }
+
+    return `
+      <a class="module-card animate-in" onclick="navigateTo('modulo${m.id}')" role="button" tabindex="0">
+        <div class="module-card__top">
+          <div class="module-card__icon">${m.icon}</div>
+          <span class="module-card__badge ${badgeClass}" id="badge-${m.id}">${badgeText}</span>
+        </div>
+        <div class="module-card__number">Módulo ${String(m.id).padStart(2, '0')}</div>
+        <div class="module-card__title">${m.title}</div>
+        <div class="module-card__desc">${m.desc}</div>
+        <div class="module-card__arrow">Aceder ao módulo →</div>
+      </a>
+    `;
+  }).join('');
+}
+
+/* ============================================
+   RENDER — MODULE PAGES
+   ============================================ */
+function renderModulePages() {
+  const container = document.getElementById('module-pages-container');
+
+  container.innerHTML = MODULES.map(m => {
+    const prev = m.id > 1 ? MODULES[m.id - 2] : null;
+    const next = m.id < MODULES.length ? MODULES[m.id] : null;
+    const completed = getCompletedModules();
+    const isCompleted = completed.includes(m.id);
+
+    return `
+      <section class="page" id="page-modulo${m.id}">
+        <div class="module-page">
+
+          <button class="module-page__back" onclick="navigateTo('home')">
+            ← Voltar ao Programa
+          </button>
+
+          <div class="module-page__header">
+            <div class="module-page__header-top">
+              <div class="module-page__icon">${m.icon}</div>
+              <div class="module-page__meta">
+                <span class="module-page__number">Módulo ${String(m.id).padStart(2, '0')}</span>
+                <h1 class="module-page__title">${m.title}</h1>
+              </div>
+            </div>
+            <p class="module-page__desc">${m.desc}</p>
+          </div>
+
+          <!-- ==========================================
+               CONTEÚDO DO MÓDULO ${m.id}
+               ==========================================
+               
+               INSTRUÇÕES PARA ADICIONAR CONTEÚDO:
+               1. Apague o bloco <div class="module-page__placeholder">...</div> abaixo
+               2. Escreva o seu conteúdo HTML diretamente aqui
+               3. Use as classes CSS disponíveis: h2, h3, p, ul, ol, li, code, pre, blockquote, table
+               4. Classes especiais: .info-box, .info-box--warning, .info-box--success
+               
+               EXEMPLO:
+               <h2>Título da Secção</h2>
+               <p>Texto explicativo do módulo...</p>
+               <div class="info-box">
+                 <strong>💡 Dica:</strong> Informação importante aqui.
+               </div>
+               ========================================== -->
+          <div class="module-page__content" id="content-modulo${m.id}">
+
+            <!-- CONTEÚDO DO MÓDULO ${m.id} AQUI -->
+
+            <div class="module-page__placeholder">
+              <div class="module-page__placeholder-icon">🔧</div>
+              <div class="module-page__placeholder-title">Conteúdo em desenvolvimento...</div>
+              <div class="module-page__placeholder-text">
+                Este módulo está a ser preparado com todo o cuidado. Em breve terá aqui o conteúdo completo com explicações, imagens, exemplos e exercícios práticos.
+              </div>
+            </div>
+
+            <!-- FIM DO CONTEÚDO DO MÓDULO ${m.id} -->
+
+          </div>
+
+          <div style="text-align:center; margin-bottom:36px;">
+            <button class="btn btn--small ${isCompleted ? 'btn--primary' : 'btn--secondary'}" 
+                    id="complete-btn-${m.id}"
+                    onclick="toggleModuleComplete(${m.id}); renderModulePages(); renderModuleCards(); navigateTo('modulo${m.id}');">
+              ${isCompleted ? '✓ Módulo Concluído' : 'Marcar como Concluído'}
+            </button>
+          </div>
+
+          <nav class="module-page__nav">
+            ${prev ? `
+              <a class="module-page__nav-btn module-page__nav-btn--prev" onclick="navigateTo('modulo${prev.id}')">
+                <span>←</span>
+                <div>
+                  <div class="module-page__nav-label">Anterior</div>
+                  <div class="module-page__nav-title">${prev.title}</div>
+                </div>
+              </a>
+            ` : '<div></div>'}
+            ${next ? `
+              <a class="module-page__nav-btn module-page__nav-btn--next" onclick="navigateTo('modulo${next.id}')">
+                <div>
+                  <div class="module-page__nav-label">Seguinte</div>
+                  <div class="module-page__nav-title">${next.title}</div>
+                </div>
+                <span>→</span>
+              </a>
+            ` : `
+              <a class="module-page__nav-btn module-page__nav-btn--next" onclick="navigateTo('home')">
+                <div>
+                  <div class="module-page__nav-label">Fim do curso</div>
+                  <div class="module-page__nav-title">Voltar ao Programa</div>
+                </div>
+                <span>🏠</span>
+              </a>
+            `}
+          </nav>
+
+          <footer class="footer">
+            <p class="footer__text">© 2025 Segurança no Router de Casa — Curso Completo</p>
+          </footer>
+        </div>
+      </section>
+    `;
+  }).join('');
+}
+
+/* ============================================
+   ROUTER — HASH-BASED NAVIGATION
+   ============================================ */
+function navigateTo(page) {
+  window.location.hash = '#' + page;
+}
+
+function handleRoute() {
+  const hash = window.location.hash.slice(1) || 'home';
+
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active', 'visible');
+  });
+
+  // Show target page
+  const targetPage = document.getElementById('page-' + hash);
+  if (targetPage) {
+    targetPage.classList.add('active');
+    // Small delay for CSS transition
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        targetPage.classList.add('visible');
+      });
+    });
+  } else {
+    // Fallback to home
+    const homePage = document.getElementById('page-home');
+    homePage.classList.add('active');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        homePage.classList.add('visible');
+      });
+    });
+  }
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Update progress
+  updateProgress();
+}
+
+/* ============================================
+   KEYBOARD ACCESSIBILITY
+   ============================================ */
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' || e.key === ' ') {
+    if (e.target.classList.contains('module-card')) {
+      e.preventDefault();
+      e.target.click();
+    }
+  }
+});
+
+/* ============================================
+   INIT
+   ============================================ */
+function init() {
+  renderModuleCards();
+  renderModulePages();
+  updateProgress();
+  handleRoute();
+
+  window.addEventListener('hashchange', handleRoute);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
 </body>
 </html>
